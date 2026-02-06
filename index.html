@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTech - Preparatório Etec</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduTech</span>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active" data-target="dashboard"><i class="fas fa-home"></i> Dashboard</li>
+                    <li data-target="calendar"><i class="fas fa-calendar-alt"></i> Calendário</li>
+                    <li data-target="content"><i class="fas fa-book"></i> Conteúdos</li>
+                    <li data-target="simulados"><i class="fas fa-edit"></i> Simulados</li>
+                    <li data-target="performance"><i class="fas fa-chart-line"></i> Desempenho</li>
+                    <li data-target="profile"><i class="fas fa-user"></i> Perfil</li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="countdown-container">
+                    <p>Prova em:</p>
+                    <div id="countdown-timer">000 dias</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="welcome-msg">
+                    <h1 id="user-greeting">Olá, Estudante!</h1>
+                    <p id="motivational-quote">"O sucesso é a soma de pequenos esforços repetidos dia após dia."</p>
+                </div>
+                <div class="user-profile-summary">
+                    <div class="streak-badge">
+                        <i class="fas fa-fire"></i> <span id="streak-count">0</span> dias
+                    </div>
+                    <div class="profile-pic-small" id="header-profile-pic">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Sections -->
+            <section id="dashboard" class="content-section active">
+                <div class="dashboard-grid">
+                    <div class="card progress-card">
+                        <h3>Progresso Geral</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="overall-progress" style="width: 0%"></div>
+                        </div>
+                        <p><span id="progress-percent">0</span>% do plano concluído</p>
+                    </div>
+                    <div class="card next-study-card">
+                        <h3>Próximo Estudo</h3>
+                        <div id="next-study-info">
+                            <p class="subject-tag" id="next-subject">Carregando...</p>
+                            <p class="topic-name" id="next-topic">---</p>
+                            <p class="time-est"><i class="far fa-clock"></i> 2h estimadas</p>
+                        </div>
+                    </div>
+                    <div class="card last-simulado-card">
+                        <h3>Último Simulado</h3>
+                        <div id="last-simulado-info">
+                            <p class="score" id="last-score">--/--</p>
+                            <p class="date" id="last-simulado-date">Nenhum realizado</p>
+                        </div>
+                    </div>
+                    <div class="card streak-card">
+                        <h3>Constância</h3>
+                        <div class="streak-visual">
+                            <i class="fas fa-calendar-check"></i>
+                            <span class="streak-number" id="dashboard-streak">0</span>
+                            <p>Dias seguidos</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="recent-activity">
+                    <h3>Atividades Recentes</h3>
+                    <ul id="activity-list">
+                        <li class="empty-msg">Nenhuma atividade registrada ainda.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="calendar" class="content-section">
+                <div class="calendar-header">
+                    <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                    <h2 id="current-month-year">Fevereiro 2026</h2>
+                    <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-grid" id="calendar-days">
+                    <!-- Days will be injected by JS -->
+                </div>
+                <div id="day-details-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h2 id="modal-date">Data</h2>
+                        <div id="modal-tasks"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="content" class="content-section">
+                <h2>Conteúdos por Matéria</h2>
+                <div class="subjects-grid">
+                    <div class="subject-card math" data-subject="Matemática">
+                        <div class="subject-header">
+                            <i class="fas fa-calculator"></i>
+                            <h3>Matemática</h3>
+                        </div>
+                        <div class="subject-progress">
+                            <div class="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <ul class="topic-list" id="math-topics"></ul>
+                    </div>
+                    <div class="subject-card portuguese" data-subject="Português">
+                        <div class="subject-header">
+                            <i class="fas fa-book"></i>
+                            <h3>Português</h3>
+                        </div>
+                        <div class="subject-progress">
+                            <div class="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <ul class="topic-list" id="portuguese-topics"></ul>
+                    </div>
+                    <!-- Other subjects will be added via JS or expanded here -->
+                </div>
+            </section>
+
+            <section id="simulados" class="content-section">
+                <div class="simulados-header">
+                    <h2>Simulados Mensais</h2>
+                    <p>Teste seus conhecimentos com questões no estilo Etec.</p>
+                </div>
+                <div class="simulados-list" id="simulados-container">
+                    <!-- Simulado cards injected by JS -->
+                </div>
+                
+                <!-- Quiz Interface (Hidden by default) -->
+                <div id="quiz-container" class="hidden">
+                    <div class="quiz-header">
+                        <h3 id="quiz-title">Simulado</h3>
+                        <div id="quiz-timer">Tempo: 00:00</div>
+                    </div>
+                    <div id="question-container">
+                        <p id="question-text"></p>
+                        <div id="options-container"></div>
+                    </div>
+                    <div class="quiz-footer">
+                        <button id="prev-question" class="btn-secondary">Anterior</button>
+                        <span id="question-number">Questão 1 de 30</span>
+                        <button id="next-question" class="btn-primary">Próxima</button>
+                        <button id="finish-quiz" class="btn-success hidden">Finalizar</button>
+                    </div>
+                </div>
+
+                <!-- Quiz Result (Hidden by default) -->
+                <div id="quiz-result" class="hidden">
+                    <h3>Resultado do Simulado</h3>
+                    <div class="result-stats">
+                        <div class="stat-circle">
+                            <span id="result-score">0/0</span>
+                            <p>Acertos</p>
+                        </div>
+                        <div class="stat-details">
+                            <p>Percentual: <span id="result-percent">0%</span></p>
+                            <p>Tempo: <span id="result-time">00:00</span></p>
+                        </div>
+                    </div>
+                    <button id="back-to-simulados" class="btn-primary">Voltar</button>
+                </div>
+            </section>
+
+            <section id="performance" class="content-section">
+                <h2>Análise de Desempenho</h2>
+                <div class="performance-grid">
+                    <div class="card chart-card">
+                        <h3>Evolução Mensal</h3>
+                        <canvas id="evolution-chart"></canvas>
+                    </div>
+                    <div class="card chart-card">
+                        <h3>Desempenho por Matéria</h3>
+                        <canvas id="subject-chart"></canvas>
+                    </div>
+                </div>
+                <div class="performance-insights">
+                    <div class="card insight-card positive">
+                        <h3>Pontos Fortes</h3>
+                        <ul id="strengths-list"></ul>
+                    </div>
+                    <div class="card insight-card negative">
+                        <h3>Pontos a Melhorar</h3>
+                        <ul id="weaknesses-list"></ul>
+                    </div>
+                </div>
+                <button id="export-pdf" class="btn-primary"><i class="fas fa-file-pdf"></i> Exportar Desempenho em PDF</button>
+            </section>
+
+            <section id="profile" class="content-section">
+                <h2>Meu Perfil</h2>
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-pic-large" id="profile-pic-display">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <button id="change-pic-btn" class="btn-secondary">Alterar Foto</button>
+                        <input type="file" id="profile-pic-input" accept="image/*" style="display: none;">
+                    </div>
+                    <form id="profile-form">
+                        <div class="form-group">
+                            <label for="user-name">Nome</label>
+                            <input type="text" id="user-name" placeholder="Seu nome">
+                        </div>
+                        <div class="form-group">
+                            <label for="user-goal">Objetivo</label>
+                            <input type="text" id="user-goal" value="Vestibulinho Etec 2027" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="exam-date">Data da Prova</label>
+                            <input type="date" id="exam-date" value="2026-12-13">
+                        </div>
+                        <button type="submit" class="btn-primary">Salvar Alterações</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Cookie Consent -->
+    <div id="cookie-consent" class="cookie-banner">
+        <p>Este site utiliza cookies locais para salvar seu progresso de estudos. <button id="accept-cookies">Entendido</button></p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
